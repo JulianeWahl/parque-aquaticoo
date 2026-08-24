@@ -2,7 +2,7 @@ import axios from "axios";
 import { getToken, removeToken } from "../utils/token";
 
 const api = axios.create({
-  baseURL: "https://parque-aquaticoo-production.up.railway.app",
+  baseURL: "https://parque-aquaticoo.onrender.com",
   headers: { "Content-Type": "application/json" },
   timeout: 15000,
 });
