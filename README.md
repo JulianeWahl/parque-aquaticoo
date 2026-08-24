@@ -280,10 +280,10 @@ O sistema suporta impressão automática de tickets na cozinha via impressora Bl
 ## Deploy
 
 | Serviço                        | Uso                    | Plano gratuito    |
-| ------------------------------ | ---------------------- | ----------------- |
-| [Vercel](https://vercel.com)   | Frontend               | ✅ Sim            |
-| [Railway](https://railway.app) | Backend + PostgreSQL   | ✅ Sim (500h/mês) |
-| [Render](https://render.com)   | Alternativa ao Railway | ✅ Sim            |
+| ------------------------------- | ---------------------- | ------------------ |
+| [Vercel](https://vercel.com)    | Frontend                | ✅ Sim              |
+| [Render](https://render.com)    | Backend                 | ✅ Sim              |
+| [Neon](https://neon.tech)       | PostgreSQL              | ✅ Sim              |
 
 ---
 
