@@ -484,9 +484,9 @@ export const RestaurantPOS: React.FC = () => {
                       </button>
                       <button
                         onClick={() => setQty(item.product, 0)}
-                        className="w-6 h-6 rounded-lg text-ink-300 hover:text-red-400 hover:bg-red-500/10 transition-all ml-0.5"
+                        className="w-6 h-6 rounded-lg flex items-center justify-center text-red-500 bg-red-50 hover:text-red-600 hover:bg-red-100 transition-all ml-0.5"
                       >
-                        <Trash2 className="w-3 h-3" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>

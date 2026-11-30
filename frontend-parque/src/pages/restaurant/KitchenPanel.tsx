@@ -314,7 +314,7 @@ export const KitchenPanel: React.FC = () => {
               </div>
               {order.customerName && (
                 <div className="flex items-center gap-1.5 -mt-1">
-                  <User className="w-3.5 h-3.5 text-ink-400" />
+                  <User className="w-3.5 h-3.5 text-ink-600" />
                   <p className="text-ink-700 text-sm font-semibold">
                     {order.customerName}
                   </p>
@@ -332,7 +332,7 @@ export const KitchenPanel: React.FC = () => {
                       </span>
                     </div>
                     {item.notes && (
-                      <p className="text-ink-400 text-xs italic ml-5 mt-0.5">
+                      <p className="text-ink-600 text-xs italic ml-5 mt-0.5">
                         obs: {item.notes}
                       </p>
                     )}
@@ -341,7 +341,7 @@ export const KitchenPanel: React.FC = () => {
               </div>
               <div className="pt-2 border-t border-surf-200 space-y-1.5">
                 <div className="flex items-center justify-between flex-wrap gap-1">
-                  <div className="flex items-center gap-1.5 text-ink-400">
+                  <div className="flex items-center gap-1.5 text-ink-600">
                     <Banknote className="w-3 h-3" />
                     <span className="text-xs">
                       {payLabel(order.paymentMethod)}
@@ -353,12 +353,12 @@ export const KitchenPanel: React.FC = () => {
                   </span>
                 </div>
                 {order.createdAt && (
-                  <p className="text-ink-300 text-[11px]">
+                  <p className="text-ink-600 text-xs font-medium">
                     {formatTime(order.createdAt)}
                   </p>
                 )}
                 {order.operador && (
-                  <p className="text-ink-300 text-[11px]">
+                  <p className="text-ink-600 text-xs font-medium">
                     Op: {order.operador}
                   </p>
                 )}
@@ -400,7 +400,7 @@ export const KitchenPanel: React.FC = () => {
                     <button
                       onClick={() => setConfirmCancel(order.id)}
                       disabled={!!updating}
-                      className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-500 text-xs font-semibold hover:bg-red-100 disabled:opacity-40 transition-all"
+                      className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-50 border border-red-300 text-red-600 text-xs font-bold hover:bg-red-100 disabled:opacity-40 transition-all"
                     >
                       <XCircle className="w-3.5 h-3.5" /> Cancelar
                     </button>

@@ -442,7 +442,7 @@ export const EntryPOS: React.FC = () => {
 
                     <button
                       onClick={() => removeItem(item.ticket.id)}
-                      className="w-8 h-8 rounded-lg text-ink-200 hover:text-red-400 hover:bg-red-50 transition-all ml-0.5"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center text-red-500 bg-red-50 hover:text-red-600 hover:bg-red-100 transition-all ml-0.5"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
