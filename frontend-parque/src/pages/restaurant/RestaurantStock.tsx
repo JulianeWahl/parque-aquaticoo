@@ -12,7 +12,12 @@ import {
 } from "../../api/products";
 import type { Product, Brand, Category } from "../../types/product";
 import { shouldShowStockAlert } from "../../types/product";
-import { formatCurrency } from "../../utils/role";
+import {
+  formatCurrency,
+  maskPriceInput,
+  parsePriceInput,
+  priceToInput,
+} from "../../utils/role";
 import { useToast } from "../../components/ui/Toast";
 import { Modal } from "../../components/ui/Modal";
 import { StatCard } from "../../components/ui/StatCard";
@@ -95,7 +100,7 @@ const ProductForm: React.FC<ProductFormProps> = ({
 
   const applyProductSuggestion = (p: Product) => {
     setFormName(p.name);
-    setFormPrice(String(p.price));
+    setFormPrice(priceToInput(p.price));
     setFormStock(String(p.stock));
     setFormMinStock(String(p.minStock));
     setFormNeedsKitchen(p.needsKitchen ?? false);
@@ -179,11 +184,10 @@ const ProductForm: React.FC<ProductFormProps> = ({
             Preço (R$) *
           </label>
           <input
-            type="number"
-            step="0.01"
-            min="0"
+            type="text"
+            inputMode="numeric"
             value={formPrice}
-            onChange={(e) => setFormPrice(e.target.value)}
+            onChange={(e) => setFormPrice(maskPriceInput(e.target.value))}
             placeholder="0,00"
             className="w-full bg-surf-50 border border-surf-200 rounded-xl px-3 py-2.5 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-orange-500/40"
           />
@@ -429,7 +433,7 @@ export const RestaurantStock: React.FC = () => {
   const openEdit = (p: Product) => {
     setSelected(p);
     setFormName(p.name);
-    setFormPrice(String(p.price));
+    setFormPrice(priceToInput(p.price));
     setFormStock(String(p.stock));
     setFormMinStock(String(p.minStock));
     setFormNeedsKitchen(p.needsKitchen ?? false);
@@ -476,7 +480,7 @@ export const RestaurantStock: React.FC = () => {
       toast("warning", "Nome é obrigatório.");
       return;
     }
-    if (!formPrice || Number(formPrice) < 0) {
+    if (!formPrice || !(parsePriceInput(formPrice) >= 0)) {
       toast("warning", "Preço inválido.");
       return;
     }
@@ -487,7 +491,7 @@ export const RestaurantStock: React.FC = () => {
     setFormLoading(true);
     const payload: Partial<Product> = {
       name: formName.trim(),
-      price: Number(formPrice),
+      price: parsePriceInput(formPrice),
       stock: Number(formStock) || 0,
       minStock: Number(formMinStock) || 0,
       needsKitchen: formNeedsKitchen,
